@@ -1,12 +1,12 @@
-import dotenv from "dotenv";
+// Charger les variables d'environnement dès que possible
+import "dotenv/config";
+
 import app from "./src/app.js";
 import pool from "./src/config/database.js";
 import redis from "./src/config/redis.js";
 import logger from "./src/utils/logger.js";
 import daliRoutes from './api/dali.js';
 import { startEmailWorker } from "./src/services/queue.service.js";
-
-dotenv.config();
 
 const { PORT = 3001 } = process.env;
 

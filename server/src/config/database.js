@@ -1,8 +1,20 @@
 import mysql from "mysql2/promise";
 import dotenv from "dotenv";
+import { fileURLToPath } from "url";
+import path from "path";
 import logger from "../utils/logger.js";
 
-dotenv.config();
+// Charger .env relatif au dossier server/ si présent, puis fallback sur process.cwd()
+try {
+  const __filename = fileURLToPath(import.meta.url);
+  const __dirname = path.dirname(__filename);
+  // server/src/config -> ../../.env (server/.env)
+  const serverEnv = path.join(__dirname, "..", "..", ".env");
+  dotenv.config({ path: serverEnv });
+} catch (err) {
+  // fallback to default behavior
+  dotenv.config();
+}
 
 const {
   DB_HOST,
