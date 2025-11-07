@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Smart Usine - Hors ligne</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: radial-gradient(circle at 20% 20%, #141c2c, #050912);
+        color: #d0dae8;
+        text-align: center;
+        padding: 2rem;
+      }
+      main {
+        max-width: 28rem;
+      }
+      h1 {
+        margin-bottom: 0.5rem;
+        font-size: 1.8rem;
+      }
+      p {
+        margin-top: 0;
+        opacity: 0.85;
+      }
+      button {
+        margin-top: 1.5rem;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        border-radius: 999px;
+        border: none;
+        color: #050912;
+        background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Connexion perdue</h1>
+      <p>Il semble que vous ne soyez pas connecte a Internet. Vous pourrez acceder a Smart Usine des que la connexion sera retablie.</p>
+      <button type="button" onclick="window.location.reload()">Reessayer</button>
+    </main>
+  </body>
+</html>

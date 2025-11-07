@@ -1,0 +1,212 @@
+.dali-control-panel {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.refresh-btn {
+  padding: 8px 16px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.refresh-btn:hover {
+  background: var(--primary-dark);
+}
+
+.dali-statistics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--background);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stat-icon {
+  font-size: 32px;
+}
+
+.stat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.dali-scenes {
+  background: var(--background);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.dali-scenes h3 {
+  margin: 0 0 16px 0;
+  color: var(--text-primary);
+}
+
+.scenes-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.scene-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.scene-btn:hover {
+  transform: translateY(-2px);
+}
+
+.scene-btn.production { background: #2ecc71; color: white; }
+.scene-btn.maintenance { background: #f39c12; color: white; }
+.scene-btn.economy { background: #27ae60; color: white; }
+.scene-btn.emergency { background: #e74c3c; color: white; }
+.scene-btn.off { background: #95a5a6; color: white; }
+
+.dali-zones h3 {
+  margin: 0 0 16px 0;
+  color: var(--text-primary);
+}
+
+.zone-panel {
+  background: var(--background);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.zone-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+}
+
+.zone-status {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.lights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.light-card {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 16px;
+  border: 2px solid var(--border);
+  transition: all 0.3s;
+}
+
+.light-card.on {
+  border-color: #f39c12;
+  box-shadow: 0 0 20px rgba(243, 156, 18, 0.3);
+}
+
+.light-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.light-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.light-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.brightness-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brightness-control input[type="range"] {
+  flex: 1;
+}
+
+.brightness-value {
+  font-weight: 600;
+  min-width: 40px;
+  text-align: right;
+}
+
+.dali-loading, .dali-error {
+  text-align: center;
+  padding: 40px;
+}
+
+.spinner {
+  border: 4px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
