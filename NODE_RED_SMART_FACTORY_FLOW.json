@@ -1,0 +1,195 @@
+[
+    {
+        "id": "tab_smart_factory",
+        "type": "tab",
+        "label": "Smart Factory Control",
+        "disabled": false,
+        "info": "Main control flow for Smart Factory PWA. Handles WebSocket communication and KNX routing."
+    },
+    {
+        "id": "knx_gateway_config",
+        "type": "knx-controller",
+        "host": "192.168.1.101",
+        "port": "3671",
+        "physAddr": "1.1.250",
+        "suppressACK": false
+    },
+    {
+        "id": "ws_server_config",
+        "type": "websocket-listener",
+        "path": "/ws/smart-factory",
+        "wholemsg": "false"
+    },
+    {
+        "id": "ws_in_smart_factory",
+        "type": "websocket in",
+        "z": "tab_smart_factory",
+        "name": "WS In /ws/smart-factory",
+        "server": "ws_server_config",
+        "client": "",
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "json_parser_in"
+            ]
+        ]
+    },
+    {
+        "id": "json_parser_in",
+        "type": "json",
+        "z": "tab_smart_factory",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 350,
+        "y": 100,
+        "wires": [
+            [
+                "router_function"
+            ]
+        ]
+    },
+    {
+        "id": "router_function",
+        "type": "function",
+        "z": "tab_smart_factory",
+        "name": "Route & Map Addresses",
+        "func": "// Central Address Mapping Registry\nconst zoneMap = {\n    // --- Administrative Zones (Lighting) ---\n    'bureau-directeur': '1/1/1',\n    'bureau-medecin': '1/1/2',\n    'open-space': '1/1/3',\n    'salle-reunion': '1/1/4',\n    'hall-central': '1/1/5',\n    'sanitaire-h': '1/1/6',\n    'sanitaire-f': '1/1/7',\n    \n    // --- Blinds (Volets) ---\n    'bureau-directeur-volet-1': '2/1/1',\n    'bureau-directeur-volet-2': '2/1/2',\n    'salle-reunion-volet-1': '2/1/3',\n    'open-space-volet-1': '2/1/4',\n    \n    // --- DALI / Production (Mapped to Group Addresses) ---\n    'atelier-1': '3/1/1',\n    'atelier-2': '3/1/2',\n    'production-1': '3/1/3'\n};\n\nlet msgType = msg.payload.type || '';\nlet zoneId = msg.payload.zone || msg.payload.id;\n\n// Default KNX Group Address if found in map\nlet knxAddress = zoneMap[zoneId] || '0/0/0';\n\nif (msgType === 'lighting:control') {\n    // msg.payload = { zone: 'bureau-directeur', action: 'on'/'off', value: 100 }\n    // Formatting for KNX node\n    msg.destination = knxAddress;\n    msg.dpt = '1.001';\n    msg.payload = (msg.payload.action === 'on' ? true : false);\n    return [msg, null, null];\n    \n} else if (msgType === 'blind:control') {\n    // msg.payload = { zone: 'bureau-directeur', blind: 'id', action: 'up'/'down' }\n    // Allow sub-blind addressing if needed, or mapping parent zone\n    let blindId = msg.payload.blind;\n    let blindAddr = zoneMap[blindId] || knxAddress;\n    \n    msg.destination = blindAddr;\n    msg.dpt = '1.008'; // Up/Down\n    if (msg.payload.action.includes('stop')) {\n         msg.dpt = '1.010'; // Stop\n         msg.payload = true;\n    } else {\n         msg.payload = (msg.payload.action.includes('down') ? true : false);\n    }\n    return [null, msg, null];\n\n} else if (msgType === 'dali:control') {\n    // DALI usually mapped to 1-byte values on KNX gateway\n    msg.destination = knxAddress;\n    msg.dpt = '5.001'; // 0-100% or 0-255 scaling\n    msg.payload = msg.payload.value;\n    return [null, null, msg];\n}\n\nreturn null;",
+        "outputs": 3,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 180,
+        "wires": [
+            [
+                "knx_light_out",
+                "debug_log"
+            ],
+            [
+                "knx_blind_out",
+                "debug_log"
+            ],
+            [
+                "knx_dali_out",
+                "debug_log"
+            ]
+        ]
+    },
+    {
+        "id": "knx_light_out",
+        "type": "knx-out",
+        "z": "tab_smart_factory",
+        "groupaddr": "",
+        "datatype": "1.001",
+        "controller": "knx_gateway_config",
+        "name": "KNX Light Switch",
+        "x": 900,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "knx_blind_out",
+        "type": "knx-out",
+        "z": "tab_smart_factory",
+        "groupaddr": "",
+        "datatype": "1.008",
+        "controller": "knx_gateway_config",
+        "name": "KNX Blind Control",
+        "x": 900,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "knx_dali_out",
+        "type": "knx-out",
+        "z": "tab_smart_factory",
+        "groupaddr": "",
+        "datatype": "5.001",
+        "controller": "knx_gateway_config",
+        "name": "KNX DALI Value",
+        "x": 900,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "debug_log",
+        "type": "debug",
+        "z": "tab_smart_factory",
+        "name": "Debug Traffic",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 880,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "knx_in_status",
+        "type": "knx-in",
+        "z": "tab_smart_factory",
+        "groupaddr": "1/+/+",
+        "datatype": "1.001",
+        "controller": "knx_gateway_config",
+        "name": "Listen All Lights",
+        "x": 150,
+        "y": 400,
+        "wires": [
+            [
+                "status_mapper"
+            ]
+        ]
+    },
+    {
+        "id": "status_mapper",
+        "type": "function",
+        "z": "tab_smart_factory",
+        "name": "Map Addr -> Zone",
+        "func": "// Reverse Map: Group Address -> Zone ID\nconst addrMap = {\n    '1/1/1': 'bureau-directeur',\n    '1/1/2': 'bureau-medecin',\n    '1/1/3': 'open-space',\n    '3/1/1': 'atelier-1'\n};\n\nlet knxAddr = msg.knx.destination;\nlet zoneId = addrMap[knxAddr];\n\nif (zoneId) {\n    msg.payload = {\n        type: 'lighting:status',\n        zone: zoneId,\n        status: msg.payload ? 'on' : 'off',\n        value: msg.payload ? 100 : 0\n    };\n    return msg;\n}\nreturn null;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 400,
+        "wires": [
+            [
+                "json_parser_out"
+            ]
+        ]
+    },
+    {
+        "id": "json_parser_out",
+        "type": "json",
+        "z": "tab_smart_factory",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 600,
+        "y": 400,
+        "wires": [
+            [
+                "ws_out_smart_factory"
+            ]
+        ]
+    },
+    {
+        "id": "ws_out_smart_factory",
+        "type": "websocket out",
+        "z": "tab_smart_factory",
+        "name": "WS Broadcast",
+        "server": "ws_server_config",
+        "client": "",
+        "x": 800,
+        "y": 400,
+        "wires": []
+    }
+]

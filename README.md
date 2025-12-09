@@ -1,83 +1,415 @@
-# Smart Usine – PWA & API
+# Smart Usine PWA - Supervision Industrielle Intelligente
 
-Application complète **Smart Usine** avec :
-- **Frontend** React 19 (Parcel) : PWA industrielle, routing protégé, thèmes clair/sombre, formulaires d’authentification et dashboard en temps réel (données simulées côté client).
-- **Backend** Node.js / Express : endpoints REST `register`, `login`, `verify`, stockage en mémoire (démonstration), hachage `bcryptjs`, tokens `jsonwebtoken`, envoi d’email simulé dans la console.
+Application web progressive (PWA) de supervision et contrôle pour usine intelligente avec support DALI, KNX, MQTT, et intégration Arduino pour maquette physique.
 
----
+## Table des Matières
 
-## 1. Backend (`server/`)
+- [Caractéristiques](#caractéristiques)
+- [Architecture](#architecture)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Utilisation](#utilisation)
+- [Intégration Arduino](#intégration-arduino)
+- [API Documentation](#api-documentation)
+- [Développement](#développement)
+- [Déploiement](#déploiement)
 
-### Installation
-```bash
-cd server
-cp .env.example .env
-npm install
+## Caractéristiques
+
+### Gestion de l'Éclairage
+- Contrôle DALI (Digital Addressable Lighting Interface)
+- Intégration KNX avec export ETS
+- Contrôle individuel et groupé des luminaires
+- Scénarios d'éclairage programmables
+- Détection de présence et contrôle automatique
+
+### Supervision de Production
+- Monitoring en temps réel des lignes de production
+- Suivi des performances (OEE, TRS)
+- Gestion des arrêts et pannes
+- Alertes et notifications
+- Historique de production
+
+### Gestion de l'Énergie
+- Monitoring de consommation en temps réel
+- Analyse des coûts énergétiques
+- Graphiques et rapports
+- Détection d'anomalies
+- Optimisation énergétique
+
+### Système d'Alarmes
+- Gestion centralisée des alarmes
+- Niveaux de criticité (Critical, High, Medium, Low)
+- Acquittement et suivi
+- Historique et reporting
+- Notifications en temps réel via WebSocket
+
+### Sécurité
+- Authentification JWT
+- Vérification par email
+- Rate limiting
+- Protection CSRF
+- Validation des entrées avec Zod
+- Headers de sécurité (Helmet)
+
+### PWA Features
+- Installation sur appareils mobiles/tablettes
+- Mode hors ligne
+- Mise en cache intelligente
+- Notifications push
+- Optimisé pour tablettes industrielles
+
+## Architecture
+
+```
+smart-usine-pwa/
+├── frontend/               # Application React + TypeScript
+│   ├── src/
+│   │   ├── components/    # Composants React
+│   │   ├── pages/         # Pages de l'application
+│   │   ├── store/         # State management (Zustand)
+│   │   ├── hooks/         # Custom hooks
+│   │   └── context/       # Contexts React
+│   └── public/            # Assets statiques
+│
+├── server/                # Backend Node.js + TypeScript
+│   ├── src/
+│   │   ├── api/          # Routes API
+│   │   ├── services/     # Services métier
+│   │   ├── middleware/   # Middleware Express
+│   │   ├── config/       # Configuration
+│   │   └── utils/        # Utilitaires
+│   └── exports/          # Fichiers d'export (ETS, CSV)
+│
+└── docs/                 # Documentation
 ```
 
-Modifiez `JWT_SECRET` dans `.env` avant de démarrer. Optionnel : ajustez `APP_BASE_URL` pour que les liens de vérification pointent vers votre frontend.
+### Stack Technique
 
-### Lancement
+**Frontend:**
+- React 18 + TypeScript
+- Vite (Build tool)
+- TailwindCSS (Styling)
+- Zustand (State management)
+- Socket.io-client (WebSocket)
+- Recharts (Graphiques)
+- React Router (Navigation)
+- Lucide React (Icons)
+
+**Backend:**
+- Node.js + TypeScript
+- Express (Server)
+- Socket.io (WebSocket)
+- JWT (Authentification)
+- Zod (Validation)
+- Helmet (Sécurité)
+- Morgan (Logging)
+- Nodemailer (Email)
+
+**Protocoles Industriels:**
+- DALI (Simulation)
+- KNX (Simulation + Export ETS)
+- MQTT (Broker externe ou interne)
+- SerialPort (Arduino)
+
+## Installation
+
+### Prérequis
+
+- Node.js >= 20.0.0
+- npm >= 9.0.0
+- Git
+
+### Installation Rapide
+
 ```bash
-npm run dev   # nodemon
-# ou
-npm start
+# Cloner le repository
+git clone <repository-url>
+cd smart-usine-pwa
+
+# Installer toutes les dépendances (frontend + backend)
+npm run install:all
+
+# Copier les fichiers d'environnement
+cp server/.env.example server/.env
+cp frontend/.env.example frontend/.env
+
+# Éditer les fichiers .env avec vos configurations
 ```
 
-API disponible sur `http://localhost:3001` (modifiable via `PORT`).
+## Configuration
 
-### Endpoints
-- `POST /api/auth/register` – inscrit l’utilisateur, hash du mot de passe, token de vérification (email simulé en console)
-- `POST /api/auth/login` – vérifie le mot de passe, renvoie un JWT (1 h par défaut)
-- `GET /api/auth/verify/:token` – active le compte si le token est valide
-- `GET /api/status` – health check
-- `GET /api/metrics` – métriques instantanées simulées
-- `GET /api/stream` – flux SSE (1 événement / 2 s)
+### Backend Configuration (server/.env)
 
----
+```env
+NODE_ENV=development
+PORT=3000
+CORS_ORIGIN=http://localhost:4001
 
-## 2. Frontend (`frontend/`)
+# JWT
+JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+JWT_EXPIRES_IN=7d
 
-### Installation
-```bash
-cd frontend
-npm install
+# Email (pour vérification)
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USER=your-email@gmail.com
+EMAIL_PASSWORD=your-app-specific-password
+
+# Arduino (optionnel - laissez vide pour mode simulation)
+ARDUINO_PORT=
+# Windows: COM3, COM4
+# Linux/Mac: /dev/ttyUSB0, /dev/ttyACM0
 ```
+
+### Frontend Configuration (frontend/.env)
+
+```env
+VITE_API_URL=http://localhost:3000
+VITE_WS_URL=ws://localhost:3000
+VITE_APP_NAME=Smart Usine
+```
+
+## Utilisation
 
 ### Développement
+
 ```bash
+# Lancer frontend + backend en parallèle
 npm run dev
-# http://localhost:5173 par défaut
+
+# Ou séparément:
+npm --prefix server run dev
+npm --prefix frontend run dev
 ```
 
-### Build production
+L'application sera accessible à:
+- Frontend: http://localhost:4001
+- Backend API: http://localhost:3000
+
+### Build Production
+
 ```bash
+# Build frontend + backend
 npm run build
-npm run preview   # sert le build statique
+
+# Démarrer en production
+cd server && npm start
 ```
 
-### Fonctionnalités clés
-- Contextes `AuthContext` (JWT + persistance `localStorage`) et `ThemeContext` (switch clair/sombre)
-- Routes protégées : `/dashboard` nécessite une session, sinon redirection `/login`
-- Pages dédiées : `LoginPage`, `SignupPage`, `VerifyEmailPage`
-- Dashboard conservant les composants métiers (`useMqtt`, charts Recharts, etc.)
-- Styles industrialisés via `src/style/industrial-dashboard.css` et variables de thème `src/style/theme.css`
+### Comptes par Défaut
+
+Créez un compte via l'interface de signup. La vérification par email peut être configurée ou désactivée en développement.
+
+## Intégration Arduino
+
+### Matériel Requis
+
+Pour connecter une maquette physique (voir `Guide_Maquette_PFE.md` pour les détails):
+
+- Arduino Mega 2560
+- LEDs pour simulation DALI
+- Module PCA9685 (contrôle PWM)
+- Capteurs (DHT22, ACS712)
+- Moteurs + Drivers L298N
+
+### Configuration Arduino
+
+1. Installez l'Arduino IDE
+2. Installez la bibliothèque ArduinoJson
+3. Uploadez le sketch (voir `docs/arduino-sketch.ino`)
+4. Trouvez le port COM (Windows) ou /dev/tty* (Linux/Mac)
+5. Configurez `ARDUINO_PORT` dans `.env`
+
+### Communication Série
+
+Format des commandes (JSON):
+
+```json
+// Commande lumière
+{"type": "light", "id": 5, "value": 255}
+
+// Commande moteur
+{"type": "motor", "id": 1, "value": 180}
+
+// Demande lecture capteur
+{"type": "sensor", "id": "temperature", "action": "read"}
+```
+
+Le service Arduino dans le backend gère automatiquement:
+- Connexion/déconnexion
+- Reconnexion automatique
+- Mode simulation si pas de matériel
+- Parsing des données capteurs
+
+## API Documentation
+
+### Authentification
+
+```bash
+# Register
+POST /api/auth/register
+{
+  "email": "user@example.com",
+  "password": "password123",
+  "name": "John Doe"
+}
+
+# Login
+POST /api/auth/login
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+
+# Verify Email
+POST /api/auth/verify
+{
+  "email": "user@example.com",
+  "code": "123456"
+}
+```
+
+### Éclairage
+
+```bash
+# Obtenir état des zones
+GET /api/lighting/zones
+
+# Contrôler une lampe
+POST /api/lighting/zones/:zoneId/lamps/:lampId
+{
+  "value": 75
+}
+
+# Export ETS (KNX)
+GET /api/lighting/export/ets
+```
+
+### Production
+
+```bash
+# Obtenir état des lignes
+GET /api/production/lines
+
+# Démarrer une ligne
+POST /api/production/lines/:lineId/start
+
+# Arrêter une ligne
+POST /api/production/lines/:lineId/stop
+```
+
+### Alarmes
+
+```bash
+# Obtenir les alarmes
+GET /api/alarms?acknowledged=false&severity=critical
+
+# Acquitter une alarme
+POST /api/alarms/:alarmId/acknowledge
+```
+
+### WebSocket Events
+
+```javascript
+// Client
+socket.on('alarm:new', (alarm) => { /* ... */ });
+socket.on('energy:update', (data) => { /* ... */ });
+socket.on('production:update', (data) => { /* ... */ });
+socket.on('lighting:update', (data) => { /* ... */ });
+```
+
+## Développement
+
+### Structure des Services
+
+Les services backend suivent une architecture modulaire:
+
+- `dali.service.ts` - Gestion protocole DALI
+- `knx.service.ts` - Gestion protocole KNX
+- `mqtt.service.ts` - Client MQTT
+- `arduino.service.ts` - Communication série
+- `realtime.gateway.ts` - WebSocket
+- `alarm.service.ts` - Gestion alarmes
+
+### Ajout de Fonctionnalités
+
+1. Créer un nouveau service dans `server/src/services/`
+2. Créer les routes dans `server/src/api/`
+3. Ajouter les composants React dans `frontend/src/components/`
+4. Mettre à jour le store Zustand si nécessaire
+
+### Linting
+
+```bash
+# Lint tout le projet
+npm run lint
+
+# Lint seulement frontend ou backend
+npm --prefix frontend run lint
+npm --prefix server run lint
+```
+
+## Déploiement
+
+### Production Checklist
+
+- [ ] Changer `JWT_SECRET` en production
+- [ ] Configurer les CORS correctement
+- [ ] Activer HTTPS
+- [ ] Configurer le serveur email
+- [ ] Optimiser les images PWA
+- [ ] Tester mode offline
+- [ ] Configurer les logs en production
+- [ ] Setup monitoring (optionnel)
+
+### Déploiement sur VPS
+
+```bash
+# Build
+npm run build
+
+# Copier sur serveur
+scp -r dist/ user@server:/var/www/smart-usine
+
+# Sur le serveur
+cd /var/www/smart-usine
+npm install --production
+pm2 start server/dist/index.js --name smart-usine
+
+# Nginx config
+server {
+    listen 80;
+    server_name smartusine.com;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+    }
+}
+```
+
+## Tests
+
+```bash
+# À venir
+npm run test
+```
+
+## Contributeurs
+
+- Votre Nom - Développeur Principal
+
+## Licence
+
+Propriétaire - Projet de Fin d'Études
+
+## Support
+
+Pour toute question, consultez la documentation dans le dossier `docs/` ou contactez l'équipe de développement.
 
 ---
 
-## 3. Flux d’authentification
-1. **Inscription** : envoi des données à `POST /api/auth/register`. Vérifiez la console du backend pour récupérer l’URL de validation.
-2. **Vérification** : ouvrez l’URL reçue (ex. `http://localhost:5173/verify-email/<token>`). Le compte passe à l’état vérifié.
-3. **Connexion** : `POST /api/auth/login`, stockage du JWT + informations utilisateur dans `localStorage` via `AuthContext`.
-4. **Accès dashboard** : la route `/dashboard` est accessible uniquement si `isLoggedIn === true`.
-5. **Déconnexion** : le bouton dans le header efface le token et redirige vers `/login`.
-
----
-
-## 4. Notes d’architecture
-- Le backend conserve les utilisateurs **en mémoire** pour la démonstration. Remplacez par une vraie base de données pour la production.
-- Le thème applique l’attribut `data-theme` sur `<body>` (`ThemeContext`), ce qui bascule les variables CSS.
-- Le dashboard temps réel repose sur le hook `src/hooks/useMqtt.js` (données synthétiques, aucune dépendance MQTT).
-- Les icônes proviennent de `lucide-react`. Transmettez-les en props (`Icon={Thermometer}`) pour éviter les erreurs React.
-
-Bon développement !
+Développé avec ❤️ pour l'industrie 4.0
