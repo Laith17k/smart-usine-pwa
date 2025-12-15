@@ -1,12 +1,23 @@
 {
-  "name": "smart-usine-server",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "start": "node server.js"
-  },
-  "dependencies": {
-    "express": "latest"
-  },
-  "devDependencies": {}
+    "name": "smart-usine-pwa",
+    "version": "2.0.0",
+    "private": true,
+    "workspaces": [
+        "server",
+        "frontend",
+        "queue"
+    ],
+    "scripts": {
+        "install:all": "npm install",
+        "dev": "concurrently \"npm --prefix server run dev\" \"npm --prefix frontend run dev\"",
+        "build": "npm --workspace=server run build && npm --workspace=frontend run build",
+        "lint": "npm --workspaces run lint",
+        "clean": "rm -rf node_modules coverage dist .turbo && npm --workspaces run clean"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.0"
+    },
+    "engines": {
+        "node": ">=20.0.0"
+    }
 }

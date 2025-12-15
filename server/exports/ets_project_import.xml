@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<KNX xmlns="http://knx.org/xml/project/20" CreatedBy="SmartUsine" Tool="SmartUsineExporter">
+  <Project Id="P-01" Name="Smart Usine Project">
+    <Installations>
+      <Installation Name="Usine Installation">
+        <Topology>
+          <Area Id="P-01-0" Address="1" Name="Backbone">
+            <Line Id="P-01-0-0" Address="1.1" Name="Main Line">
+              <!-- Devices would go here if we had physical address config -->
+            </Line>
+          </Area>
+        </Topology>
+        <Locations>
+          <Space Id="P-01-S0" Type="Building" Name="Usine Principale">
+            <Space Id="P-01-S0-0" Type="Floor" Name="Rez-de-chaussee">
+              <Space Id="P-01-S0-0-0" Type="Room" Name="Open space">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-0-F1" Name="Eclairage Open space" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-1" Type="Room" Name="Salle de réunion">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-1-F1" Name="Eclairage Salle de réunion" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-2" Type="Room" Name="Salle de réunion equipe 1">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-2-F1" Name="Eclairage Salle de réunion equipe 1" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-3" Type="Room" Name="Salle de réunion equipe 2">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-3-F1" Name="Eclairage Salle de réunion equipe 2" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-4" Type="Room" Name="cuisine de finition">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-4-F1" Name="Eclairage cuisine de finition" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-5" Type="Room" Name="espace privé">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-5-F1" Name="Eclairage espace privé" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-6" Type="Room" Name="salle d'attente">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-6-F1" Name="Eclairage salle d'attente" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-7" Type="Room" Name="salle d'examen">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-7-F1" Name="Eclairage salle d'examen" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-8" Type="Room" Name="Bureau médecin">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-8-F1" Name="Eclairage Bureau médecin" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-9" Type="Room" Name="Vestiaire H.">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-9-F1" Name="Eclairage Vestiaire H." Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-10" Type="Room" Name="sanitaire H.">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-10-F1" Name="Eclairage sanitaire H." Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-11" Type="Room" Name="casiers doubles">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-11-F1" Name="Eclairage casiers doubles" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-12" Type="Room" Name="cabines de douche">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-12-F1" Name="Eclairage cabines de douche" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-13" Type="Room" Name="loge gardien">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-13-F1" Name="Eclairage loge gardien" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-14" Type="Room" Name="loge gardien 2">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-14-F1" Name="Eclairage loge gardien 2" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-15" Type="Room" Name="quaie d'expédition">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-15-F1" Name="Eclairage quaie d'expédition" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-16" Type="Room" Name="cabine chauffeur1">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-16-F1" Name="Eclairage cabine chauffeur1" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-17" Type="Room" Name="W.C 1">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-17-F1" Name="Eclairage W.C 1" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-18" Type="Room" Name="douanier1">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-18-F1" Name="Eclairage douanier1" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-19" Type="Room" Name="cabine chauffeur2">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-19-F1" Name="Eclairage cabine chauffeur2" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-20" Type="Room" Name="douanier2">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-20-F1" Name="Eclairage douanier2" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-21" Type="Room" Name="W.C 2">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-21-F1" Name="Eclairage W.C 2" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-22" Type="Room" Name="W.C.F 1">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-22-F1" Name="Eclairage W.C.F 1" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-23" Type="Room" Name="W.C.H 1">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-23-F1" Name="Eclairage W.C.H 1" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-24" Type="Room" Name="POSTE DE TRANSFORMATION">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-24-F1" Name="Eclairage POSTE DE TRANSFORMATION" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-25" Type="Room" Name="local compresseur">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-25-F1" Name="Eclairage local compresseur" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-26" Type="Room" Name="W.C 3">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-26-F1" Name="Eclairage W.C 3" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-27" Type="Room" Name="loge gardien 3">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-27-F1" Name="Eclairage loge gardien 3" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-28" Type="Room" Name="W.C 4">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-28-F1" Name="Eclairage W.C 4" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-29" Type="Room" Name="magasin pièces de rechange">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-29-F1" Name="Eclairage magasin pièces de rechange" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-30" Type="Room" Name="exterieur avant">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-30-F1" Name="Eclairage exterieur avant" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-31" Type="Room" Name="exterieur arriere">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-31-F1" Name="Eclairage exterieur arriere" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-32" Type="Room" Name="exterieur droit">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-32-F1" Name="Eclairage exterieur droit" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-33" Type="Room" Name="exterieur gauche">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-33-F1" Name="Eclairage exterieur gauche" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-34" Type="Room" Name="couloir H central">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-34-F1" Name="Eclairage couloir H central" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-35" Type="Room" Name="loge gardien 2b">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-35-F1" Name="Eclairage loge gardien 2b" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-36" Type="Room" Name="sanitaire F.">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-36-F1" Name="Eclairage sanitaire F." Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-37" Type="Room" Name="parking">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-37-F1" Name="Eclairage parking" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-38" Type="Room" Name="local poste de liv et trans">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-38-F1" Name="Eclairage local poste de liv et trans" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-39" Type="Room" Name="W.C 5">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-39-F1" Name="Eclairage W.C 5" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-40" Type="Room" Name="W.C 6">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-40-F1" Name="Eclairage W.C 6" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-41" Type="Room" Name="W.C.F 2">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-41-F1" Name="Eclairage W.C.F 2" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-42" Type="Room" Name="W.C.H 2">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-42-F1" Name="Eclairage W.C.H 2" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-43" Type="Room" Name="W.C.F 3">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-43-F1" Name="Eclairage W.C.F 3" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-44" Type="Room" Name="W.C.H 3">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-44-F1" Name="Eclairage W.C.H 3" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-45" Type="Room" Name="W.C.F 4">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-45-F1" Name="Eclairage W.C.F 4" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-46" Type="Room" Name="W.C.H 4">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-46-F1" Name="Eclairage W.C.H 4" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+              <Space Id="P-01-S0-0-47" Type="Room" Name="jardin">
+                <!-- On lie la zone à une fonction (ex: éclairage) -->
+                <Function Id="P-01-S0-0-47-F1" Name="Eclairage jardin" Type="Light">
+                  <!-- Ici on pourrait lier les GA aux objets de groupe si on avait les devices -->
+                </Function>
+              </Space>
+            </Space>
+          </Space>
+        </Locations>
+        <GroupAddresses>
+          <GroupRanges>
+            <!-- Range 0-15 pour Main Groups -->
+            <GroupRange Id="P-01-R0" Name="Eclairage" RangeStart="1" RangeEnd="2047">
+              <GroupRange Id="P-01-R0-1" Name="Sortie On/Off" RangeStart="256" RangeEnd="511">
+                <GroupAddress Id="P-01-GA-0-1" Address="256" Name="Open space (Switch)" />
+                <GroupAddress Id="P-01-GA-1-1" Address="257" Name="Salle de réunion (Switch)" />
+                <GroupAddress Id="P-01-GA-2-1" Address="258" Name="Salle de réunion equipe 1 (Switch)" />
+                <GroupAddress Id="P-01-GA-3-1" Address="259" Name="Salle de réunion equipe 2 (Switch)" />
+                <GroupAddress Id="P-01-GA-4-1" Address="260" Name="cuisine de finition (Switch)" />
+                <GroupAddress Id="P-01-GA-5-1" Address="261" Name="espace privé (Switch)" />
+                <GroupAddress Id="P-01-GA-6-1" Address="262" Name="salle d'attente (Switch)" />
+                <GroupAddress Id="P-01-GA-7-1" Address="263" Name="salle d'examen (Switch)" />
+                <GroupAddress Id="P-01-GA-8-1" Address="264" Name="Bureau médecin (Switch)" />
+                <GroupAddress Id="P-01-GA-9-1" Address="265" Name="Vestiaire H. (Switch)" />
+                <GroupAddress Id="P-01-GA-10-1" Address="266" Name="sanitaire H. (Switch)" />
+                <GroupAddress Id="P-01-GA-11-1" Address="267" Name="casiers doubles (Switch)" />
+                <GroupAddress Id="P-01-GA-12-1" Address="268" Name="cabines de douche (Switch)" />
+                <GroupAddress Id="P-01-GA-13-1" Address="269" Name="loge gardien (Switch)" />
+                <GroupAddress Id="P-01-GA-14-1" Address="270" Name="loge gardien 2 (Switch)" />
+                <GroupAddress Id="P-01-GA-15-1" Address="271" Name="quaie d'expédition (Switch)" />
+                <GroupAddress Id="P-01-GA-16-1" Address="272" Name="cabine chauffeur1 (Switch)" />
+                <GroupAddress Id="P-01-GA-17-1" Address="273" Name="W.C 1 (Switch)" />
+                <GroupAddress Id="P-01-GA-18-1" Address="274" Name="douanier1 (Switch)" />
+                <GroupAddress Id="P-01-GA-19-1" Address="275" Name="cabine chauffeur2 (Switch)" />
+                <GroupAddress Id="P-01-GA-20-1" Address="276" Name="douanier2 (Switch)" />
+                <GroupAddress Id="P-01-GA-21-1" Address="277" Name="W.C 2 (Switch)" />
+                <GroupAddress Id="P-01-GA-22-1" Address="278" Name="W.C.F 1 (Switch)" />
+                <GroupAddress Id="P-01-GA-23-1" Address="279" Name="W.C.H 1 (Switch)" />
+                <GroupAddress Id="P-01-GA-24-1" Address="280" Name="POSTE DE TRANSFORMATION (Switch)" />
+                <GroupAddress Id="P-01-GA-25-1" Address="281" Name="local compresseur (Switch)" />
+                <GroupAddress Id="P-01-GA-26-1" Address="282" Name="W.C 3 (Switch)" />
+                <GroupAddress Id="P-01-GA-27-1" Address="283" Name="loge gardien 3 (Switch)" />
+                <GroupAddress Id="P-01-GA-28-1" Address="284" Name="W.C 4 (Switch)" />
+                <GroupAddress Id="P-01-GA-29-1" Address="285" Name="magasin pièces de rechange (Switch)" />
+                <GroupAddress Id="P-01-GA-30-1" Address="286" Name="exterieur avant (Switch)" />
+                <GroupAddress Id="P-01-GA-31-1" Address="287" Name="exterieur arriere (Switch)" />
+                <GroupAddress Id="P-01-GA-32-1" Address="288" Name="exterieur droit (Switch)" />
+                <GroupAddress Id="P-01-GA-33-1" Address="289" Name="exterieur gauche (Switch)" />
+                <GroupAddress Id="P-01-GA-34-1" Address="290" Name="couloir H central (Switch)" />
+                <GroupAddress Id="P-01-GA-35-1" Address="291" Name="loge gardien 2b (Switch)" />
+                <GroupAddress Id="P-01-GA-36-1" Address="292" Name="sanitaire F. (Switch)" />
+                <GroupAddress Id="P-01-GA-37-1" Address="293" Name="parking (Switch)" />
+                <GroupAddress Id="P-01-GA-38-1" Address="294" Name="local poste de liv et trans (Switch)" />
+                <GroupAddress Id="P-01-GA-39-1" Address="295" Name="W.C 5 (Switch)" />
+                <GroupAddress Id="P-01-GA-40-1" Address="296" Name="W.C 6 (Switch)" />
+                <GroupAddress Id="P-01-GA-41-1" Address="297" Name="W.C.F 2 (Switch)" />
+                <GroupAddress Id="P-01-GA-42-1" Address="298" Name="W.C.H 2 (Switch)" />
+                <GroupAddress Id="P-01-GA-43-1" Address="299" Name="W.C.F 3 (Switch)" />
+                <GroupAddress Id="P-01-GA-44-1" Address="300" Name="W.C.H 3 (Switch)" />
+                <GroupAddress Id="P-01-GA-45-1" Address="301" Name="W.C.F 4 (Switch)" />
+                <GroupAddress Id="P-01-GA-46-1" Address="302" Name="W.C.H 4 (Switch)" />
+                <GroupAddress Id="P-01-GA-47-1" Address="303" Name="jardin (Switch)" />
+              </GroupRange>
+              <GroupRange Id="P-01-R0-2" Name="Sortie Variation" RangeStart="512" RangeEnd="767">
+                <GroupAddress Id="P-01-GA-0-2" Address="512" Name="Open space (Dimming)" />
+                <GroupAddress Id="P-01-GA-1-2" Address="513" Name="Salle de réunion (Dimming)" />
+                <GroupAddress Id="P-01-GA-2-2" Address="514" Name="Salle de réunion equipe 1 (Dimming)" />
+                <GroupAddress Id="P-01-GA-3-2" Address="515" Name="Salle de réunion equipe 2 (Dimming)" />
+              </GroupRange>
+            </GroupRange>
+          </GroupRanges>
+        </GroupAddresses>
+      </Installation>
+    </Installations>
+  </Project>
+</KNX>

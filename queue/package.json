@@ -1,0 +1,10 @@
+{
+    "name": "smart-usine-queue",
+    "version": "1.0.0",
+    "private": true,
+    "main": "index.js",
+    "scripts": {
+        "start": "node index.js",
+        "clean": "rm -rf node_modules"
+    }
+}
