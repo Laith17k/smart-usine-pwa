@@ -24,6 +24,8 @@ app.use("/api/auth", authRouter);
 
 // === ROUTE DALI (Simulation) ===
 app.use("/api/lighting/dali", daliRoutes);
+// Alias plus court pour compatibilité frontend
+app.use("/api/dali", daliRoutes);
 
 // === TEST DE SANTÉ ===
 app.get("/health", (_req, res) => {

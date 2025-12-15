@@ -1,19 +1,31 @@
 import React from "react";
-import { Moon, Sun } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
+import { Factory, Moon, Sun } from "lucide-react";
 
 export default function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggle } = useTheme();
+
+  const icon =
+    theme === "dark" ? (
+      <Moon size={20} />
+    ) : theme === "red-industrial" ? (
+      <Factory size={20} color="red" />
+    ) : (
+      <Sun size={20} />
+    );
 
   return (
     <button
-      type="button"
-      className="btn header__theme-toggle"
-      onClick={toggleTheme}
-      aria-label="Basculer le thème"
+      onClick={toggle}
+      style={{
+        background: "none",
+        border: "none",
+        cursor: "pointer",
+        color: "var(--color-text)",
+      }}
+      title={`Thème actuel : ${theme}`}
     >
-      {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-      <span>{theme === "dark" ? "Mode clair" : "Mode sombre"}</span>
+      {icon}
     </button>
   );
 }

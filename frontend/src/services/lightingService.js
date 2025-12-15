@@ -1,83 +1,37 @@
-// frontend/src/services/lightingService.js
+const API = process.env.API_URL || "http://localhost:3001";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL?.replace(/\/+$/, "") || "http://localhost:3001";
-const DALI_URL = `${API_BASE_URL}/api/lighting/dali`;
-
-/** Vérifie la santé du module DALI */
-export async function getDaliHealth() {
-  try {
-    const res = await fetch(`${DALI_URL}/health`);
-    if (!res.ok) throw new Error("Erreur lors de la récupération du statut DALI");
-    const data = await res.json();
-    console.log("[DALI] health:", data);
-    return data;
-  } catch (err) {
-    console.error("[DALI] Erreur health:", err);
-    return { ok: false, devices: 0, groups: 0, scenes: 0 };
-  }
-}
-
-/** Active ou désactive un module */
-export async function toggleDevice(deviceId) {
-  try {
-    const res = await fetch(`${DALI_URL}/device/${deviceId}/toggle`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-    });
-    const data = await res.json();
-    console.log(`[DALI] toggleDevice ${deviceId}:`, data);
-    return data;
-  } catch (err) {
-    console.error("[DALI] Erreur toggleDevice:", err);
-    return { ok: false };
-  }
-}
-
-/** Réglage de la luminosité globale */
-export async function setBrightness(level) {
-  try {
-    const res = await fetch(`${DALI_URL}/brightness`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ level }),
-    });
-    const data = await res.json();
-    console.log(`[DALI] setBrightness ${level}%:`, data);
-    return data;
-  } catch (err) {
-    console.error("[DALI] Erreur setBrightness:", err);
-    return { ok: false };
-  }
-}
-const API_URL = 'http://localhost:3001/api/dali';
-
-export async function getAllLights() {
-  const response = await fetch(`${API_URL}/lights`);
-  const data = await response.json();
-  return data.lights;
-}
-
-export async function updateLight(id, updates) {
-  const response = await fetch(`${API_URL}/lights/${id}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(updates)
+async function request(path, { method = "GET", body } = {}) {
+  const res = await fetch(`${API}${path}`, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: body ? JSON.stringify(body) : undefined,
   });
-  const data = await response.json();
-  return data.light;
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    throw new Error(`[lightingService] ${res.status} ${res.statusText} ${text}`);
+  }
+  return res.json();
 }
 
-export async function applyScene(sceneName) {
-  const response = await fetch(`${API_URL}/scenes/${sceneName}`, {
-    method: 'POST'
-  });
-  const data = await response.json();
-  return data.lights;
+export async function getLights() {
+  try { return await request("/api/dali/lights"); }
+  catch (_) { const s = await request("/api/dali/state"); return s?.lights ?? []; }
 }
-
+export async function getState() { return request("/api/dali/state"); }
 export async function getStatistics() {
-  const response = await fetch(`${API_URL}/statistics`);
-  const data = await response.json();
-  return data.statistics;
+  try { return await request("/api/dali/statistics"); }
+  catch (_) {
+    const s = await getState();
+    const lights = s?.lights ?? [];
+    const totalLights = lights.length;
+    const activeLights = lights.filter(l => l.state === "ON").length;
+    const avgBrightness = totalLights ? Math.round(lights.reduce((a, l) => a + l.brightness, 0) / totalLights) : 0;
+    const consumption = Number((s?.consommation ?? activeLights * 12.5).toFixed?.(2) ?? 0);
+    return { totalLights, activeLights, avgBrightness, consumption };
+  }
 }
+export function setLight(id, changes) { return request("/api/dali/set", { method: "POST", body: { id, ...changes } }); }
+export function applyScene(scene) { return request(`/api/dali/scene/${scene}`, { method: "POST" }); }
+
+export default { getLights, getState, getStatistics, setLight, applyScene };

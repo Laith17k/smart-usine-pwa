@@ -1,7 +1,6 @@
 import React from "react";
 import { Info, AlertTriangle, ShieldAlert } from "lucide-react";
 
-/** logs: [{ id, level: 'info'|'warn'|'danger', zone, msg, ts }] */
 export default function LogbookCard({ logs }) {
   return (
     <div className="logbook">

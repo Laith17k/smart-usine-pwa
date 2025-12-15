@@ -1,204 +1,93 @@
-:root {
-  --industrial-bg: #0d1b2a;
-  --industrial-dark: #1b263b;
-  --industrial-darker: #0a1624;
-  --industrial-surface: rgba(24, 37, 55, 0.7);
-  --industrial-card: rgba(24, 37, 55, 0.82);
-  --industrial-card-2: rgba(24, 37, 55, 0.62);
-  --industrial-border: rgba(224, 225, 221, 0.18);
-  --industrial-border-2: rgba(224, 225, 221, 0.08);
-  --industrial-text: #e0e1dd;
-  --industrial-text-muted: rgba(224, 225, 221, 0.72);
-  --industrial-muted: rgba(224, 225, 221, 0.72);
-  --industrial-primary: #2f7ff6;
-  --industrial-accent: #ffd60a;
-  --industrial-highlight: #59b9ff;
-  --industrial-success: #44d67b;
-  --industrial-danger: #ff6b6b;
-  --industrial-warn: #fca311;
-  --industrial-ok: #3ad29f;
-  --industrial-input-bg: rgba(13, 27, 42, 0.6);
-  --industrial-gradient: radial-gradient(circle at 12% 20%, rgba(255, 214, 10, 0.12), transparent 55%),
-    radial-gradient(circle at 82% 8%, rgba(41, 116, 255, 0.16), transparent 62%),
-    linear-gradient(130deg, #08111f 0%, #0d1b2a 48%, #1b263b 100%);
-  --glass-border-strong: rgba(224, 225, 221, 0.28);
-  --glass-highlight: rgba(255, 214, 10, 0.12);
-  --shadow-1: 0 18px 40px -25px rgba(5, 12, 22, 0.65);
-  --shadow-2: 0 35px 65px -30px rgba(5, 12, 22, 0.75);
-  --transition-interactive: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  --font-sans: "Poppins", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+/* ====== Smart Usine — Thèmes ====== */
+
+/* Thème INDUSTRIEL (par défaut) */
+:root[data-theme="industrial"] {
+  --color-bg: #0c1116;
+  --color-surface: #111822;
+  --color-surface-2: #0f141b;
+  --color-border: #1f2a36;
+  --color-text: #e8eef6;
+  --color-muted: #a6b3c2;
+
+  --color-primary: #21a1ff;
+  --color-primary-600: #1689df;
+  --color-accent: #ffb323;
+  --color-good: #10b981;
+  --color-warn: #f59e0b;
+  --color-danger: #ef4444;
+
+  --ring: 0 0 0 2px rgba(33,161,255,0.35);
+  --shadow: 0 10px 30px rgba(0,20,40,0.45);
+  --grad-sky: radial-gradient(1200px 600px at 20% -10%, rgba(33,161,255,.15), transparent 55%),
+              radial-gradient(900px 500px at 90% 0%, rgba(255,179,35,.10), transparent 60%);
 }
 
-[data-theme="light"] {
-  --industrial-bg: #f2f5fb;
-  --industrial-dark: #dde4f3;
-  --industrial-darker: #cdd6ea;
-  --industrial-surface: rgba(255, 255, 255, 0.72);
-  --industrial-card: rgba(255, 255, 255, 0.86);
-  --industrial-card-2: rgba(255, 255, 255, 0.7);
-  --industrial-border: rgba(15, 23, 42, 0.16);
-  --industrial-border-2: rgba(15, 23, 42, 0.08);
-  --industrial-text: #0f172a;
-  --industrial-text-muted: rgba(71, 85, 105, 0.78);
-  --industrial-muted: rgba(71, 85, 105, 0.78);
-  --industrial-primary: #1d4ed8;
-  --industrial-accent: #f7b500;
-  --industrial-highlight: #2563eb;
-  --industrial-success: #22c55e;
-  --industrial-danger: #ef4444;
-  --industrial-warn: #f59e0b;
-  --industrial-ok: #22c55e;
-  --industrial-input-bg: rgba(241, 245, 249, 0.82);
-  --industrial-gradient: linear-gradient(135deg, #eef2fb, #ffffff);
-  --shadow-1: 0 20px 40px -25px rgba(15, 23, 42, 0.25);
-  --shadow-2: 0 32px 60px -35px rgba(15, 23, 42, 0.3);
+/* Thème SOMBRE */
+:root[data-theme="dark"] {
+  --color-bg: #0f0f0f;
+  --color-surface: #1b1b1b;
+  --color-surface-2: #151515;
+  --color-border: #2a2a2a;
+  --color-text: #f5f5f5;
+  --color-muted: #bbbbbb;
+
+  --color-primary: #ff9f43;
+  --color-primary-600: #ee8f34;
+  --color-accent: #4cd964;
+  --color-good: #22c55e;
+  --color-warn: #eab308;
+  --color-danger: #ef4444;
+
+  --ring: 0 0 0 2px rgba(255,159,67,.35);
+  --shadow: 0 10px 30px rgba(0,0,0,.45);
 }
 
+/* Thème CLAIR */
+:root[data-theme="light"] {
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #f2f4f8;
+  --color-border: #e1e6ef;
+  --color-text: #142033;
+  --color-muted: #6c7a91;
+
+  --color-primary: #1463f3;
+  --color-primary-600: #0f51c5;
+  --color-accent: #ff9f43;
+  --color-good: #16a34a;
+  --color-warn: #d97706;
+  --color-danger: #dc2626;
+}
+
+/* Thème ROUGE INDUSTRIEL */
+:root[data-theme="red-industrial"] {
+  --color-bg: #190707;
+  --color-surface: #240a0a;
+  --color-surface-2: #2b0d0d;
+  --color-border: #3a1010;
+  --color-text: #fbeaea;
+  --color-muted: #d8bfbf;
+
+  --color-primary: #e53935;
+  --color-primary-600: #b71c1c;
+  --color-accent: #ff5252;
+  --color-good: #ff7043;
+  --color-warn: #fbc02d;
+  --color-danger: #f44336;
+
+  --ring: 0 0 0 2px rgba(255,82,82,.3);
+  --shadow: 0 10px 30px rgba(120,0,0,.45);
+}
+
+/* Styles globaux */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
 body {
   margin: 0;
-  font: 15px/1.55 var(--font-sans);
-  background: var(--industrial-gradient);
-  color: var(--industrial-text);
-  transition: background-color 0.25s ease, color 0.25s ease;
-  min-height: 100vh;
-  position: relative;
-  overflow-x: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+  transition: background .35s ease, color .35s ease;
+  background-image: var(--grad-sky);
 }
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: -20%;
-  background: radial-gradient(circle at 20% 20%, rgba(255, 214, 10, 0.08), transparent 60%),
-    radial-gradient(circle at 80% 80%, rgba(47, 127, 246, 0.14), transparent 65%);
-  filter: blur(80px);
-  opacity: 0.7;
-  transform: translate3d(0, 0, 0);
-  animation: auroraShift 22s ease-in-out infinite alternate;
-  pointer-events: none;
-  z-index: 0;
-}
-
-a {
-  color: var(--industrial-accent);
-  text-decoration: none;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-.app {
-  position: relative;
-  min-height: 100vh;
-  background: transparent;
-  color: var(--industrial-text);
-  isolation: isolate;
-}
-
-.app::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(circle at 30% -10%, rgba(255, 214, 10, 0.1), transparent 55%),
-    radial-gradient(circle at 70% 110%, rgba(47, 127, 246, 0.12), transparent 60%);
-  opacity: 0.35;
-  animation: auroraShift 26s ease-in-out infinite alternate-reverse;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.app > *:not(.animated-grid) {
-  position: relative;
-  z-index: 1;
-}
-
-.app-main {
-  position: relative;
-  z-index: 1;
-}
-
-.animated-grid {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image: linear-gradient(
-      0deg,
-      rgba(224, 225, 221, 0.05) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(224, 225, 221, 0.05) 1px,
-      transparent 1px
-    );
-  background-size: 80px 80px;
-  animation: gridFloat 18s linear infinite, gridPulse 9s ease-in-out infinite alternate;
-  z-index: 0;
-  opacity: 0.45;
-  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.78), transparent 65%);
-}
-
-button,
-.btn,
-.auth-submit,
-.auth-link-primary,
-input,
-textarea,
-select,
-a {
-  transition: background-color var(--transition-interactive),
-    color var(--transition-interactive),
-    border-color var(--transition-interactive),
-    box-shadow var(--transition-interactive),
-    transform var(--transition-interactive),
-    opacity var(--transition-interactive);
-}
-
-@keyframes gridFloat {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(40px, 40px, 0);
-  }
-}
-
-@keyframes gridPulse {
-  from {
-    filter: drop-shadow(0 0 2px rgba(255, 214, 10, 0.1));
-  }
-  to {
-    filter: drop-shadow(0 0 8px rgba(47, 127, 246, 0.18));
-  }
-}
-
-@keyframes auroraShift {
-  from {
-    transform: translate3d(-2%, -2%, 0) scale(1);
-  }
-  to {
-    transform: translate3d(3%, 3%, 0) scale(1.05);
-  }
-}
-
-.loading-screen {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.75rem;
-  background: linear-gradient(135deg, rgba(24, 37, 55, 0.85), rgba(13, 27, 42, 0.75));
-  color: var(--industrial-text);
-  backdrop-filter: blur(18px);
-  border: 1px solid var(--industrial-border);
-  box-shadow: var(--shadow-2);
-}
-
-.loading-screen p {
-  margin: 0;
-  font-size: 1.08rem;
-  letter-spacing: 0.03em;
-  color: var(--industrial-text-muted);
-}
+a { color: var(--color-primary); }

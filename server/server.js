@@ -1,70 +1,25 @@
-// Charger les variables d'environnement dès que possible
-import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import compression from "compression";
+import cookieParser from "cookie-parser";
+import dotenv from "dotenv";
+dotenv.config();
 
-import app from "./src/app.js";
-import pool from "./src/config/database.js";
-import redis from "./src/config/redis.js";
-import logger from "./src/utils/logger.js";
-import daliRoutes from './api/dali.js';
-import { startEmailWorker } from "./src/services/queue.service.js";
+import authRoutes from "./api/auth.js";
+import daliRoutes from "./api/dali.js";
 
-const { PORT = 3001 } = process.env;
+const app = express();
+app.use(helmet());
+app.use(cors({ origin: "http://localhost:1234", credentials: true }));
+app.use(express.json());
+app.use(cookieParser());
+app.use(compression());
 
-let emailWorker;
-app.use('/api/dali', daliRoutes);
-async function startServer() {
-  try {
-    const connection = await pool.getConnection();
-    await connection.ping();
-    connection.release();
-    logger.info("[startup] MySQL connected");
-    console.log("[startup] MySQL connected");
+app.use("/api/auth", authRoutes);
+app.use("/api/dali", daliRoutes);
 
-    await redis.ping();
-    logger.info("[startup] Redis connected");
-    console.log("[startup] Redis connected");
+app.get("/health", (req, res) => res.json({ status: "OK" }));
 
-    emailWorker = startEmailWorker();
-    logger.info("[startup] Email worker started");
-    console.log("[startup] Email worker started");
-
-    await new Promise((resolve, reject) => {
-      const server = app.listen(Number(PORT), () => {
-        const readyMessage = `Smart Usine API listening on http://localhost:${PORT}`;
-        logger.info("[startup] Smart Usine API listening", { port: PORT });
-        console.log(readyMessage);
-        resolve();
-      });
-
-      server.on("error", (err) => {
-        if (err.code === "EADDRINUSE") {
-          logger.error(`[startup] Port ${PORT} already in use. Try PORT=${Number(PORT) + 1}.`);
-        }
-        reject(err);
-      });
-
-      process.once("SIGINT", () => shutdown(server, "SIGINT"));
-      process.once("SIGTERM", () => shutdown(server, "SIGTERM"));
-    });
-  } catch (error) {
-    logger.error("[startup] Failed to start server", error);
-    process.exit(1);
-  }
-}
-
-const shutdown = async (server, signal) => {
-  logger.info(`[shutdown] Received ${signal}.`);
-  server?.close?.();
-  try {
-    await emailWorker?.close?.();
-    await pool.end();
-    await redis.quit();
-    logger.info("[shutdown] Closed gracefully.");
-    process.exit(0);
-  } catch (error) {
-    logger.error("[shutdown] Error while closing", error);
-    process.exit(1);
-  }
-};
-
-startServer();
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => console.log(`🚀 Smart Usine API running on port ${PORT}`));

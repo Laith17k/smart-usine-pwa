@@ -1,0 +1,122 @@
+{
+  "tech_stack": [
+    "TypeScript",
+    "React",
+    "Vite",
+    "Tailwind CSS",
+    "Zustand",
+    "React Router",
+    "Node.js",
+    "Express",
+    "Socket.IO",
+    "MQTT (simulated)",
+    "Arduino integration (simulated)",
+    "In-memory storage"
+  ],
+  "features": [
+    {
+      "name": "Frontend routing and layout",
+      "description": "Sets up BrowserRouter with lazy-loaded dashboard sections (lighting, energy, alarms, settings, vision, datacom) under a shared layout.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/shared/DashboardLayout.tsx",
+        "frontend/src/components/dashboard"
+      ]
+    },
+    {
+      "name": "Authentication state",
+      "description": "Persists user and token with Zustand and local storage helpers to drive protected dashboard access.",
+      "files": [
+        "frontend/src/store/authStore.ts"
+      ]
+    },
+    {
+      "name": "WebSocket integration",
+      "description": "Reusable hook that connects to Node-RED websocket (port 1880), manages reconnects, subscriptions, and message dispatch.",
+      "files": [
+        "frontend/src/hooks/useWebSocket.ts"
+      ]
+    },
+    {
+      "name": "Lighting control UI",
+      "description": "Dashboard lighting pages with DALI zone controls, twilight/administrative modes, and status visualization.",
+      "files": [
+        "frontend/src/components/dashboard/LightingPage.tsx",
+        "frontend/src/components/dashboard/lighting/DaliZone.tsx",
+        "frontend/src/components/dashboard/lighting/AdministrativeZone.tsx",
+        "frontend/src/components/dashboard/TwilightControl.tsx"
+      ]
+    },
+    {
+      "name": "Energy monitoring UI",
+      "description": "Energy dashboard showing live and historical power metrics with charts and summaries.",
+      "files": [
+        "frontend/src/components/dashboard/EnergyPage.tsx"
+      ]
+    },
+    {
+      "name": "Alarms dashboard",
+      "description": "Alarm list, filtering, and acknowledgement workflows for plant alerts.",
+      "files": [
+        "frontend/src/components/dashboard/AlarmsPage.tsx"
+      ]
+    },
+    {
+      "name": "Production overview",
+      "description": "Production dashboards and workshop views summarizing line status and KPIs.",
+      "files": [
+        "frontend/src/components/dashboard/ProductionPage.tsx",
+        "frontend/src/components/dashboard/production/ProductionOverview.tsx",
+        "frontend/src/components/dashboard/production/WorkshopView.tsx"
+      ]
+    },
+    {
+      "name": "API server & middleware",
+      "description": "Express server with security headers, rate limiting, CORS, logging, health endpoints, and versioned API router mounting.",
+      "files": [
+        "server/src/app.ts",
+        "server/src/index.ts",
+        "server/src/middleware"
+      ]
+    },
+    {
+      "name": "Authentication and authorization API",
+      "description": "Auth routes and controllers handling login/registration with JWT and role metadata backed by in-memory storage.",
+      "files": [
+        "server/src/api/auth/auth.routes.ts",
+        "server/src/api/auth/auth.controller.ts",
+        "server/src/config/database.ts",
+        "server/src/middleware/auth.middleware.ts"
+      ]
+    },
+    {
+      "name": "Lighting and production APIs",
+      "description": "REST endpoints for lighting scenes and production metrics, delegating to domain services and simulators.",
+      "files": [
+        "server/src/api/lighting/lighting.routes.ts",
+        "server/src/api/production/production.routes.ts",
+        "server/src/services/dali.service.ts",
+        "server/src/services/knx.service.ts"
+      ]
+    },
+    {
+      "name": "Energy and alarms APIs",
+      "description": "Energy telemetry and alarm logging endpoints backed by in-memory collections with filtering and acknowledgement.",
+      "files": [
+        "server/src/api/energy/energy.routes.ts",
+        "server/src/api/alarms/alarms.routes.ts",
+        "server/src/config/database.ts"
+      ]
+    },
+    {
+      "name": "Realtime and device simulation services",
+      "description": "WebSocket gateway, MQTT simulator, and Arduino sensor simulator broadcasting telemetry events to clients.",
+      "files": [
+        "server/src/services/realtime.gateway.ts",
+        "server/src/services/mqtt.service.ts",
+        "server/src/services/arduino.service.ts"
+      ]
+    }
+  ]
+}
+

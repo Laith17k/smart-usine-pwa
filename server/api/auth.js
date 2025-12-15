@@ -1,80 +1,283 @@
+/**
+ * Auth API routes for Smart Usine
+ * Mode: DEV (mock JWT system)
+ * Compatible avec le frontend AuthContext + authService.js
+ */
+
 import express from "express";
-import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
-import db from "../src/config/database.js"; // import DB
+import { sendVerificationEmail } from "../services/emailService.js";
 
 const router = express.Router();
 
-router.post("/register", async (req, res) => {
-  try {
-    const { name, email, password } = req.body;
-    const [existingUser] = await db.query("SELECT id FROM users WHERE email = ?", [email]);
-    if (existingUser.length > 0) return res.status(400).json({ message: "Cet email est déjà utilisé." });
+/**
+ * Mock users for development
+ * (Remplace par ta base SQL plus tard)
+ */
+const users = [
+  {
+    id: 1,
+    name: "Admin Demo",
+    email: "admin@smartusine.local",
+    password: "123456",
+    role: "admin",
+    isVerified: true,
+    verificationCode: null,
+    verificationExpiresAt: null,
+  },
+  {
+    id: 2,
+    name: "Operator Demo",
+    email: "operator@smartusine.local",
+    password: "123456",
+    role: "operator",
+    isVerified: true,
+    verificationCode: null,
+    verificationExpiresAt: null,
+  },
+];
 
-    const hash = await bcrypt.hash(password, 10);
-    const code = Math.floor(100000 + Math.random() * 900000).toString();
-    await db.query(
-      `INSERT INTO users (name, email, password, verification_code, verification_code_created_at, is_verified)
-       VALUES (?, ?, ?, ?, NOW(), 0)`,
-      [name, email, hash, code]
-    );
-    console.log(`[Register] Code de vérification pour ${email}: ${code}`);
-    res.status(201).json({ message: "Inscription réussie. Un code de vérification a été envoyé à votre email.", email });
-  } catch (err) {
-    console.error("[Register] Erreur:", err);
-    res.status(500).json({ message: "Erreur serveur lors de l'inscription." });
+let nextUserId = users.length + 1;
+const CODE_TTL_MS = 10 * 60 * 1000;
+
+const normalizeEmail = (email = "") => email.trim().toLowerCase();
+
+const serializeUser = (user) => {
+  const { verificationCode, verificationExpiresAt, ...safeUser } = user;
+  return safeUser;
+};
+
+const generateVerificationCode = () =>
+  Math.floor(100000 + Math.random() * 900000).toString();
+
+const assignVerificationCode = (user) => {
+  user.verificationCode = generateVerificationCode();
+  user.verificationExpiresAt = Date.now() + CODE_TTL_MS;
+  return user.verificationCode;
+};
+
+/**
+ * POST /api/auth/signup
+ * Crée un compte et envoie un code par e-mail
+ */
+router.post("/signup", async (req, res) => {
+  const { name, email, password } = req.body || {};
+
+  if (!name || !email || !password) {
+    return res.status(400).json({ error: "Nom, email et mot de passe sont requis." });
   }
+
+  const normalizedEmail = normalizeEmail(email);
+  let user = users.find((u) => normalizeEmail(u.email) === normalizedEmail);
+
+  if (user && user.isVerified) {
+    return res
+      .status(409)
+      .json({ error: "Un compte existe déjà avec cette adresse e-mail." });
+  }
+
+  if (user) {
+    // utilisateur non vérifié : on met à jour les infos
+    user.name = name;
+    user.password = password;
+  } else {
+    user = {
+      id: nextUserId++,
+      name,
+      email: normalizedEmail,
+      password,
+      role: "operator",
+      isVerified: false,
+      verificationCode: null,
+      verificationExpiresAt: null,
+    };
+    users.push(user);
+  }
+
+  const code = assignVerificationCode(user);
+
+  try {
+    await sendVerificationEmail({ to: normalizedEmail, code });
+  } catch (error) {
+    console.error("[auth] sendVerificationEmail failed", error);
+    return res
+      .status(502)
+      .json({ error: "Impossible d'envoyer le code de vérification. Réessayez plus tard." });
+  }
+
+  return res.status(201).json({
+    message: "Compte créé. Un code de vérification vous a été envoyé par e-mail.",
+    email: normalizedEmail,
+  });
 });
 
-router.post("/verify-code", async (req, res) => {
-  try {
-    const { email, code } = req.body;
-    const [users] = await db.query("SELECT * FROM users WHERE email = ?", [email]);
-    const user = users[0];
-    if (!user) return res.status(404).json({ message: "Utilisateur non trouvé." });
-    if (user.verification_code !== code) return res.status(400).json({ message: "Code invalide. Veuillez réessayer." });
+/**
+ * POST /api/auth/verify-code
+ * Vérifie le code reçu par e-mail
+ */
+router.post("/verify-code", (req, res) => {
+  const { email, code } = req.body || {};
 
-    const age = Date.now() - new Date(user.verification_code_created_at).getTime();
-    if (age > 15 * 60 * 1000) return res.status(400).json({ message: "Code expiré. Veuillez vous réinscrire." });
-
-    await db.query("UPDATE users SET is_verified = 1, verification_code = NULL WHERE email = ?", [email]);
-    console.log(`[VerifyCode] Compte vérifié: ${email}`);
-    res.status(200).json({ message: "Compte vérifié avec succès. Vous pouvez maintenant vous connecter." });
-  } catch (err) {
-    console.error("[VerifyCode] Erreur:", err);
-    res.status(500).json({ message: "Erreur serveur lors de la vérification." });
+  if (!email || !code) {
+    return res.status(400).json({ error: "Email et code sont requis." });
   }
+
+  const normalizedEmail = normalizeEmail(email);
+  const user = users.find((u) => normalizeEmail(u.email) === normalizedEmail);
+
+  if (!user) {
+    return res.status(404).json({ error: "Utilisateur introuvable." });
+  }
+
+  if (!user.verificationCode || !user.verificationExpiresAt) {
+    return res.status(400).json({ error: "Aucun code en attente pour cet utilisateur." });
+  }
+
+  if (user.verificationExpiresAt < Date.now()) {
+    return res.status(410).json({ error: "Le code a expiré. Demandez un nouveau code." });
+  }
+
+  if (user.verificationCode !== code) {
+    return res.status(400).json({ error: "Code de vérification invalide." });
+  }
+
+  user.isVerified = true;
+  user.verificationCode = null;
+  user.verificationExpiresAt = null;
+
+  return res.json({
+    message: "Compte vérifié. Vous pouvez maintenant vous connecter.",
+    email: normalizedEmail,
+  });
 });
 
-router.post("/login", async (req, res) => {
-  try {
-    const { email, password } = req.body;
-    const [rows] = await db.query("SELECT * FROM users WHERE email = ?", [email]);
-    const user = rows[0];
-    if (!user) return res.status(401).json({ message: "Identifiants incorrects." });
+/**
+ * POST /api/auth/resend-code
+ * Réenvoie un code de vérification
+ */
+router.post("/resend-code", async (req, res) => {
+  const { email } = req.body || {};
 
-    const ok = await bcrypt.compare(password, user.password);
-    if (!ok) return res.status(401).json({ message: "Identifiants incorrects." });
-    if (!user.is_verified) return res.status(403).json({ message: "Compte non vérifié. Veuillez valider votre code OTP." });
-
-    const token = jwt.sign({ id: user.id, email: user.email, role: user.role }, process.env.JWT_SECRET || "super_secret_key", { expiresIn: "1h" });
-    res.status(200).json({ token, user: { id: user.id, name: user.name, email: user.email, role: user.role } });
-  } catch (err) {
-    console.error("[Login] Erreur:", err);
-    res.status(500).json({ message: "Erreur serveur lors de la connexion." });
+  if (!email) {
+    return res.status(400).json({ error: "Email requis." });
   }
+
+  const normalizedEmail = normalizeEmail(email);
+  const user = users.find((u) => normalizeEmail(u.email) === normalizedEmail);
+
+  if (!user) {
+    return res.status(404).json({ error: "Utilisateur introuvable." });
+  }
+
+  if (user.isVerified) {
+    return res.status(409).json({ error: "Ce compte est déjà vérifié." });
+  }
+
+  const code = assignVerificationCode(user);
+
+  try {
+    await sendVerificationEmail({ to: normalizedEmail, code });
+  } catch (error) {
+    console.error("[auth] resend verification email failed", error);
+    return res
+      .status(502)
+      .json({ error: "Impossible d'envoyer un nouveau code. Réessayez plus tard." });
+  }
+
+  return res.json({
+    message: "Un nouveau code de vérification vient d'être envoyé.",
+    email: normalizedEmail,
+  });
 });
 
-// Rafraîchir le token JWT (utilisé par AuthContext côté frontend)
-router.post("/refresh-token", async (req, res) => {
-  try {
-    // ⚠️ Pour simplifier : pas de vrai refresh, on vérifie juste si le serveur est dispo.
-    // En production, tu générerais un nouveau JWT à partir d’un cookie ou token valide.
-    res.status(200).json({ ok: true, message: "Token actualisé (mock)", refreshed: Date.now() });
-  } catch (err) {
-    console.error("[RefreshToken] Erreur:", err);
-    res.status(500).json({ message: "Erreur lors du rafraîchissement du token." });
+/**
+ * Génération de token (fake JWT en dev)
+ */
+function createFakeToken(user) {
+  return Buffer.from(
+    JSON.stringify({
+      id: user.id,
+      email: user.email,
+      role: user.role,
+      issuedAt: Date.now(),
+    })
+  ).toString("base64");
+}
+
+/**
+ * POST /api/auth/login
+ * Simule une connexion utilisateur
+ */
+router.post("/login", (req, res) => {
+  const { email, password } = req.body || {};
+  const normalizedEmail = normalizeEmail(email);
+
+  const user = users.find(
+    (u) => normalizeEmail(u.email) === normalizedEmail && u.password === password
+  );
+
+  if (!user) {
+    return res.status(401).json({ error: "Email ou mot de passe invalide" });
   }
+
+  if (!user.isVerified) {
+    return res.status(403).json({
+      error: "Compte non vérifié. Veuillez confirmer votre adresse e-mail.",
+    });
+  }
+
+  const accessToken = createFakeToken(user);
+
+  res.cookie("access_token", accessToken, {
+    httpOnly: false,
+    sameSite: "lax",
+    maxAge: 3600 * 1000,
+  });
+
+  return res.json({ token: accessToken, user: serializeUser(user) });
+});
+
+/**
+ * POST /api/auth/refresh-token
+ * Simule le rafraîchissement d'un token
+ */
+router.post("/refresh-token", (req, res) => {
+  const existingToken = req.cookies?.access_token || null;
+  let user = null;
+
+  if (existingToken) {
+    try {
+      const payload = JSON.parse(Buffer.from(existingToken, "base64").toString("utf-8"));
+      user = users.find((u) => u.id === payload.id);
+    } catch {
+      user = null;
+    }
+  }
+
+  if (!user) {
+    user = users.find((u) => u.isVerified) || users[0];
+  }
+
+  const newToken = createFakeToken(user);
+  res.cookie("access_token", newToken, {
+    httpOnly: false,
+    sameSite: "lax",
+    maxAge: 3600 * 1000,
+  });
+
+  return res.json({
+    token: newToken,
+    user: serializeUser(user),
+    refreshed: true,
+  });
+});
+
+/**
+ * POST /api/auth/logout
+ * Déconnexion utilisateur
+ */
+router.post("/logout", (req, res) => {
+  res.clearCookie("access_token");
+  return res.status(204).end();
 });
 
 export default router;

@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import toast from "react-hot-toast";
-import authService from "../services/authService.js"; // ✅ import cohérent avec ton export default
+import authService from "../services/authService.js";
 
 const initialForm = { name: "", email: "", password: "" };
 
@@ -11,28 +11,34 @@ export default function SignupPage() {
   const [isSubmitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  const handleChange = (event) => {
+    const { name, value } = event.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     if (isSubmitting) return;
 
     setSubmitting(true);
-    console.log("[SignupPage] → submit start", { email: form.email });
+    console.log("[SignupPage] -> submit start", { email: form.email });
 
     try {
-      const result = await authService.register(form); // ✅ appel cohérent
+      const result = await authService.register(form);
       const emailForState = result?.email ?? form.email;
-      toast.success(result?.message ?? "Inscription réussie !");
-      console.log("[SignupPage] → navigate /verify-code", { email: emailForState });
+      const verificationMessage =
+        result?.message ?? "Un code de vérification vous a été envoyé par e-mail.";
 
-      navigate("/verify-code", { replace: true, state: { email: emailForState } });
-    } catch (err) {
-      console.error("[SignupPage] → error", err);
-      toast.error(err.message ?? "Erreur lors de l’inscription.");
+      toast.success(verificationMessage);
+      console.log("[SignupPage] -> navigate /verify", { email: emailForState });
+
+      navigate("/verify", {
+        replace: true,
+        state: { email: emailForState, message: verificationMessage },
+      });
+    } catch (error) {
+      console.error("[SignupPage] -> error", error);
+      toast.error(error.message ?? "Erreur lors de l'inscription.");
     } finally {
       setSubmitting(false);
     }
@@ -75,7 +81,7 @@ export default function SignupPage() {
         />
 
         <button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Inscription en cours..." : "S’inscrire"}
+          {isSubmitting ? "Inscription en cours..." : "S'inscrire"}
         </button>
       </form>
 

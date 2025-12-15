@@ -13,6 +13,8 @@ export default function VerifyCodePage() {
   const navigate = useNavigate();
   const location = useLocation();
   const email = location.state?.email ?? "";
+  const infoMessage =
+    location.state?.message ?? "Un code de vérification vous a été envoyé par e-mail.";
 
   useEffect(() => {
     if (!email) {
@@ -68,13 +70,13 @@ export default function VerifyCodePage() {
 
   return (
     <div className="verify-container">
-      <h1>Verification du compte</h1>
+      <h1>Vérification du compte</h1>
+      <p className="verify-message">{infoMessage}</p>
       <p>
-        Un code a ete envoye a : <strong>{email}</strong>
+        Un code a été envoyé à : <strong>{email}</strong>
       </p>
-
       <form onSubmit={handleSubmit}>
-        <label htmlFor="code">Code de verification</label>
+        <label htmlFor="code">Code de vérification</label>
         <input
           id="code"
           type="text"
@@ -85,7 +87,7 @@ export default function VerifyCodePage() {
           required
         />
         <button type="submit" disabled={isSubmitting || !email}>
-          {isSubmitting ? "Verification..." : "Valider"}
+          {isSubmitting ? "Vérification..." : "Vérifier"}
         </button>
       </form>
 

@@ -1,49 +1,33 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useContext, useState, useEffect } from "react";
 
-const ThemeContext = createContext(undefined);
-const THEME_KEY = "smart-usine-theme";
-const THEMES = ["light", "dark"];
-
-const getInitialTheme = () => {
-  const stored = localStorage.getItem(THEME_KEY);
-  if (stored && THEMES.includes(stored)) {
-    return stored;
-  }
-
-  if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    return "dark";
-  }
-
-  return "light";
-};
+const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(getInitialTheme);
+  const THEMES = ["industrial", "dark", "light", "red-industrial"];
+  const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "industrial");
 
-  useEffect(() => {
-    document.body.setAttribute("data-theme", theme);
-    localStorage.setItem(THEME_KEY, theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((current) => (current === "dark" ? "light" : "dark"));
+  const toggle = () => {
+    const nextIndex = (THEMES.indexOf(theme) + 1) % THEMES.length;
+    setTheme(THEMES[nextIndex]);
   };
 
-  const value = useMemo(
-    () => ({
-      theme,
-      toggleTheme
-    }),
-    [theme]
-  );
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
 
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={{ theme, setTheme, toggle }}>
+      {children}
+    </ThemeContext.Provider>
+  );
 }
 
 export function useTheme() {
   const context = useContext(ThemeContext);
-  if (context === undefined) {
-    throw new Error("useTheme must be used within a ThemeProvider");
+  if (!context) {
+    console.warn("⚠️ useTheme() must be used within a ThemeProvider");
+    return { theme: "industrial", setTheme: () => {}, toggle: () => {} };
   }
   return context;
 }
